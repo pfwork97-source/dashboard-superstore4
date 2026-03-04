@@ -2,24 +2,22 @@ import streamlit as st
 
 st.title("Dashboard Superstore 4")
 st.write("Olá Pedro, o teu dashboard está a correr no GitHub Codespaces!")
-st.header("Vendas por Categoria")
-st.write("Aqui estão as vendas por categoria:")
-# Exemplo de dados de vendas por categoria
-sales_data = {
-    "Categoria A": 1000,
-    "Categoria B": 1500,
-    "Categoria C": 2000,
-}
-for category, sales in sales_data.items():
-    st.write(f"{category}: {sales}€")
-st.header("Vendas por Região")
-st.write("Aqui estão as vendas por região:")
-# Exemplo de dados de vendas por região
-region_sales_data = {
-    "Região Norte": 3000,
-    "Região Sul": 2500,
-    "Região Leste": 2000,
-    "Região Oeste": 1500,
-}
-for region, sales in region_sales_data.items():
-    st.write(f"{region}: {sales}€") 
+import streamlit as st
+
+st.title("🛒 Dashboard Superstore 4")
+
+st.header("📊 KPIs Principais")
+col1, col2 = st.columns(2)
+col1.metric("💰 Total Vendas", "€ 2.4M")
+col2.metric("👥 Nº Clientes", "8.5k")
+
+st.header("🔍 Filtro Interativo")
+regiao = st.selectbox("Região:", ["Norte", "Sul", "Este", "Oeste"])
+
+st.header("📈 Gráfico Simples")
+if regiao == "Norte":
+    st.success("Vendas Norte: €600k")
+elif regiao == "Sul":
+    st.warning("Vendas Sul: €450k")
+else:
+    st.info("Vendas Este/Oeste: €350k")
